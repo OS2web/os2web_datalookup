@@ -102,6 +102,10 @@ class DatafordelerAddressLookup extends DataLookupBase implements DatafordelerAd
       $removePlaceName = $params->get('remove_place_name') ?: '';
       if ($removePlaceName) {
         foreach ($addresses as &$entry) {
+          if (($entry['type'] ?? NULL) !== 'adresse' || empty($entry['id'])) {
+            continue;
+          }
+
           $addressId = $entry['id'];
 
           $address = $this->fetchAddressLookupResult($addressId);
@@ -130,11 +134,15 @@ class DatafordelerAddressLookup extends DataLookupBase implements DatafordelerAd
 
     // Getting address_id.
     $matches = $this->getAddressMatches($params, NULL);
+
     if (!empty($matches)) {
       $addressSource = $matches[0];
+      $type = $addressSource['type'] ?? NULL;
 
       // Fetching address.
-      $address = $this->fetchAddressLookupResult($addressSource['id']);
+      if ($type == 'adresse') {
+        $address = $this->fetchAddressLookupResult($addressSource['id']);
+      }
     }
 
     return $address;
