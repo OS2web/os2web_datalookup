@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+* [#400](https://github.com/OS2Forms/os2forms/issues/400)
+  Fixed unnecessary address API requests and warning logs by skipping lookups for non-address search results.
+
 ## [3.6.0] - 2026-11-05
 
 * [#331](https://github.com/OS2Forms/os2forms/issues/331)
